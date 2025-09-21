@@ -1,0 +1,42 @@
+<p>cust-form works!</p>
+<h2>{{ editingId ? 'Edit Feedback' : 'New Feedback' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label>Name</label>
+    <input formControlName="name" />
+    <div *ngIf="form.get('name')?.touched && form.get('name')?.invalid">Name is required</div>
+  </div>
+
+  <div>
+    <label>Email</label>
+    <input formControlName="email" />
+    <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid">Valid email required</div>
+  </div>
+
+  <div>
+    <label>Feedback</label>
+    <textarea formControlName="feedback"></textarea>
+    <div *ngIf="form.get('feedback')?.touched && form.get('feedback')?.invalid">Feedback required (min 5 chars)</div>
+  </div>
+
+  <div>
+    <label>Rating (1-5)</label>
+    <input type="number" formControlName="rating" min="1" max="5" />
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Submit</button>
+  <button type="button" (click)="cancel()">Cancel</button>
+</form>
+
+<!-- Show the saved/returned object after submit -->
+<div *ngIf="submittedCust" style="margin-top:20px; padding:10px; border:1px solid #ddd;">
+  <h3>Saved Feedback (returned from server)</h3>
+  <p><strong>ID:</strong> {{submittedCust.id}}</p>
+  <p><strong>Name:</strong> {{submittedCust.name}}</p>
+  <p><strong>Email:</strong> {{submittedCust.email}}</p>
+  <p><strong>Feedback:</strong> {{submittedCust.feedback}}</p>
+  <p *ngIf="submittedCust.rating !== undefined"><strong>Rating:</strong> {{submittedCust.rating}}</p>
+</div>
+
+<div *ngIf="errorMsg" style="color: red; margin-top:10px;">{{errorMsg}}</div>

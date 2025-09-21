@@ -1,0 +1,27 @@
+<p>cust-list works!</p>
+<h2>All Feedbacks</h2>
+<button (click)="router.navigate(['/feedbacks/new'])">Add New</button>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error" style="color:red">{{ error }}</div>
+
+<table *ngIf="!loading && items.length" border="1" cellpadding="8">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Feedback</th><th>Rating</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let it of items">
+      <td>{{ it.id }}</td>
+      <td>{{ it.name }}</td>
+      <td>{{ it.email }}</td>
+      <td>{{ it.feedback }}</td>
+      <td>{{ it.rating ?? '-' }}</td>
+      <td>
+        <button (click)="edit(it)">Edit</button>
+        <button (click)="delete(it)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !items.length">No feedback yet.</div>
